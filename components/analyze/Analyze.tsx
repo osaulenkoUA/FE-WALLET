@@ -1,12 +1,13 @@
 "use client";
 import axios from "axios";
 import date from "date-and-time";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFinancesStore } from "../../stores";
 import { IconCARD, IconGrivna } from "../assets/Icons/icon-add";
 import { IconEdit } from "../assets/Icons/icon-edit";
 import { IconMonth } from "../assets/Icons/icon-month";
 import { IconConfirm } from "../assets/Icons/icon-ok";
+import { clickable } from "../helpers/clickable";
 import { getOperationdByMonth, updateItem } from "../helpers/endpoints";
 import { Spinner } from "../Spinner/Spinner";
 
@@ -51,11 +52,11 @@ export const Analyze = () => {
 		setLoading(true);
 		try {
 			const { data } = await axios.post(getOperationdByMonth, {
-				date: `${currentMonth < 10 ? 0 : ""}` + currentMonth,
+				date: `${currentMonth < 10 ? 0 : ""}${currentMonth}`,
 				year: selectedYear.toString(),
 			});
 
-			const month = `${currentMonth < 10 ? 0 : ""}` + currentMonth;
+			const month = `${currentMonth < 10 ? 0 : ""}${currentMonth}`;
 			const year = selectedYear.toString();
 			financesStore.getFinances({ month, year, config });
 
@@ -91,6 +92,7 @@ export const Analyze = () => {
 		}
 	};
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: refetch only when month/year change; helpers are recreated every render
 	useEffect(() => {
 		getFinances();
 	}, [currentMonth, selectedYear]);
@@ -138,7 +140,7 @@ export const Analyze = () => {
 		const currDate = new Date().getDate();
 		const color = listDates.some(
 			(d) =>
-				d.slice(0, 2) === (currDate > 10 ? currDate.toFixed() : "0" + currDate),
+				d.slice(0, 2) === (currDate > 10 ? currDate.toFixed() : `0${currDate}`),
 		);
 		return color ? "text-red font-black text-[22px]" : "text-white";
 	};
@@ -201,10 +203,10 @@ export const Analyze = () => {
 						</div>
 						<div
 							className={"cursor-pointer w-[36px] h-[36px] justify-self-end"}
-							onClick={() => {
+							{...clickable(() => {
 								setCurrentMonth(+date.format(new Date(), "M"));
 								setSelectedYear(+date.format(new Date(), "YYYY"));
-							}}
+							})}
 						>
 							<IconMonth />
 						</div>
@@ -219,7 +221,7 @@ export const Analyze = () => {
 									}
 								>
 									<p
-										onClick={() => {
+										{...clickable(() => {
 											if (category === c.name) {
 												setCategory("");
 												return;
@@ -236,7 +238,7 @@ export const Analyze = () => {
 													500,
 												); // Remove after 0.5s
 											}
-										}}
+										})}
 										id={`category-${c.name}`}
 										className={
 											"text-gray-100 w-full p-3 text-[18px] font-bold hover:text-white transition-colors duration-300 cursor-pointer"
@@ -265,11 +267,11 @@ export const Analyze = () => {
 													<div className={"flex gap-[10px] items-center"}>
 														{isEdit !== el._id && (
 															<div
-																onClick={() => {
+																{...clickable(() => {
 																	setAmount(el.amount);
 																	setDescription(el.description);
 																	setIsEdit(el._id);
-																}}
+																})}
 															>
 																<IconEdit />
 															</div>
@@ -278,7 +280,7 @@ export const Analyze = () => {
 														{isEdit === el._id && (
 															<div
 																className={"animate-bounce"}
-																onClick={() => updateFields(el)}
+																{...clickable(() => updateFields(el))}
 															>
 																<IconConfirm />
 															</div>

@@ -1,9 +1,10 @@
-'use client'
+"use client";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { toast, type ToastOptions } from "react-toastify";
+import { type ToastOptions, toast } from "react-toastify";
 import type { ICategory } from "../../pages";
 import { IconCARD, IconCash } from "../assets/Icons/icon-add";
+import { clickable } from "../helpers/clickable";
 import { CategoryItem } from "./CategoryItem";
 import "react-toastify/dist/ReactToastify.css";
 import { useFinancesStore } from "../../stores";
@@ -40,6 +41,7 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 			console.log(err);
 		}
 	};
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once on mount; getCategories/config are recreated every render
 	useEffect(() => {
 		void getCategories();
 	}, []);
@@ -51,14 +53,17 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 
 	const onHandleSubmit = async (payMethod: paymentMethod) => {
 		try {
-			const data: number | undefined = await financesStore.addFinance({
-				...(category?.id ? { categoryId: category?.id } : { categoryId: "" }),
-				...(description
-					? { description: description }
-					: { description: "Інше" }),
-				amount: amount ? +amount : 0,
-				paymentMethod: payMethod,
-			},config);
+			const data: number | undefined = await financesStore.addFinance(
+				{
+					...(category?.id ? { categoryId: category?.id } : { categoryId: "" }),
+					...(description
+						? { description: description }
+						: { description: "Інше" }),
+					amount: amount ? +amount : 0,
+					paymentMethod: payMethod,
+				},
+				config,
+			);
 			if (data === 201) {
 				toast.success("ДОДАНО !!!", notifyOpt);
 				setDescription("");
@@ -90,7 +95,7 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 				{items.map((c) => (
 					<div className={"mb-2"} key={c.id}>
 						<p
-							onClick={() => handleClickCategory(c)}
+							{...clickable(() => handleClickCategory(c))}
 							className="w-full p-4 text-lg font-semibold rounded-2xl
              flex items-center justify-between shadow-md cursor-pointer
              transition-all duration-300
@@ -135,6 +140,7 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 											}
 										>
 											<button
+												type="button"
 												onClick={() => onHandleSubmit("cash")}
 												className={
 													"font-bold border-2 border-amber-700 text-black z-50 flex gap-2 justify-center items-center  top-[35px] left-0 h-[64px]  w-1/2 bg-gray-White_dark rounded-3xl"
@@ -145,6 +151,7 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 											</button>
 
 											<button
+												type="button"
 												onClick={() => onHandleSubmit("card")}
 												className={
 													"font-bold border-2 border-amber-700 text-black z-50 flex gap-2 justify-center items-center  top-[35px] left-[50%] h-[64px] w-1/2 bg-gray-White_dark rounded-3xl"

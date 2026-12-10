@@ -1,6 +1,7 @@
 export const IconAdd = () => {
 	return (
 		<svg
+			aria-hidden="true"
 			fill="#FFFFFF"
 			version="1.1"
 			id="Capa_1"
@@ -21,6 +22,7 @@ export const IconAdd = () => {
 export const IconCARD = () => {
 	return (
 		<svg
+			aria-hidden="true"
 			width="36"
 			height="27"
 			viewBox="0 0 36 27"
@@ -64,6 +66,7 @@ export const IconCARD = () => {
 export const IconCash = () => {
 	return (
 		<svg
+			aria-hidden="true"
 			width="48"
 			height="48"
 			viewBox="0 0 48 48"
@@ -93,6 +96,7 @@ export const IconCash = () => {
 
 export const IconGrivna = () => (
 	<svg
+		aria-hidden="true"
 		xmlns="http://www.w3.org/2000/svg"
 		width="35"
 		height="27"

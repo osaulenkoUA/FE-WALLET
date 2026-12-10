@@ -1,7 +1,8 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useFinancesStore } from "../../stores";
 import useAuthStore from "../../stores/auth.store";
+import { clickable } from "../helpers/clickable";
 
 export default function FinanceGroups() {
 	const financesStore = useFinancesStore();
@@ -23,20 +24,21 @@ export default function FinanceGroups() {
 	};
 
 	const onHandleAddNew = () => {
-		financesStore.addFinanceGroup(groupNew,config);
+		financesStore.addFinanceGroup(groupNew, config);
 		setGroupNew("");
 	};
 	const onHandleJoin = () => {
-		financesStore.joinFinanceGroup(groupIdAnotherUser,config);
+		financesStore.joinFinanceGroup(groupIdAnotherUser, config);
 		setGroupIdAnotherUser("");
 	};
 
 	const onAtivateGroup = async (idGroup: string) => {
-		void financesStore.activateFinanceGroup(idGroup,config);
+		void financesStore.activateFinanceGroup(idGroup, config);
 		void getUserProfile(config);
 		void financesStore.setCategories(config);
 	};
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: runs once on mount; config is recreated every render
 	useEffect(() => {
 		financesStore.getFinanceGroups(config);
 	}, []);
@@ -54,6 +56,7 @@ export default function FinanceGroups() {
 					/>
 				</label>
 				<button
+					type="button"
 					onClick={onHandleAddNew}
 					className={"border-2 w-max pl-8 pr-8 m-auto"}
 				>
@@ -71,6 +74,7 @@ export default function FinanceGroups() {
 					/>
 				</label>
 				<button
+					type="button"
 					onClick={onHandleJoin}
 					className={"border-2 w-max pl-8 pr-8 m-auto"}
 				>
@@ -83,9 +87,9 @@ export default function FinanceGroups() {
 					<div key={el.id} className={"flex gap-2"}>
 						<p>{el.name}</p>
 						<p
-							onClick={() => {
+							{...clickable(() => {
 								el.id !== user.financeGroupId && onAtivateGroup(el.id);
-							}}
+							})}
 						>
 							{el.id === user.financeGroupId
 								? " - Активна група"

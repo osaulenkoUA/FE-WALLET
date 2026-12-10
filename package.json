@@ -9,9 +9,9 @@
 		"biome:format": "biome format --write",
 		"biome:lint": "biome lint --write",
 		"biome:check": "biome check --write",
-		"lint": "npx @biomejs/biome lint --write",
-		"format": "npx @biomejs/biome format --write",
-		"check": "npx @biomejs/biome check --write"
+		"lint": "biome lint --write",
+		"format": "biome format --write",
+		"check": "biome check --write"
 	},
 	"dependencies": {
 		"@next/font": "13.1.1",
@@ -39,7 +39,6 @@
 		"@biomejs/biome": "^2.0.6",
 		"@types/js-cookie": "^3.0.6",
 		"autoprefixer": "^10.4.13",
-		"biome": "^0.3.3",
 		"postcss": "^8.4.31",
 		"tailwindcss": "^3.2.4"
 	}

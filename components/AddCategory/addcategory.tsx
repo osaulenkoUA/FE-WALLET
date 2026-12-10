@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useFinancesStore } from "../../stores";
 
 export default function Addcategory() {
@@ -17,7 +17,7 @@ export default function Addcategory() {
 	};
 	const onHandleSubmit = async () => {
 		try {
-			financesStore.addCategory(cat,config);
+			financesStore.addCategory(cat, config);
 			setCat("");
 		} catch (err) {
 			console.log(err);
@@ -31,6 +31,7 @@ export default function Addcategory() {
 				<input value={cat} onChange={onHandleAdd} className={"border-2 h-8"} />
 			</label>
 			<button
+				type="button"
 				disabled={!cat}
 				onClick={onHandleSubmit}
 				className={"border-2 w-max pl-8 pr-8 m-auto"}

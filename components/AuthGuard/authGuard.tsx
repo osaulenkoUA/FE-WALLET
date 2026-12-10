@@ -2,13 +2,14 @@
 
 import { useRouter } from "next/router";
 import { type ReactNode, useEffect, useState } from "react";
-import useAuthStore from "../../stores/auth.store"
+import useAuthStore from "../../stores/auth.store";
 
 export function AuthGuard({ children }: { children: ReactNode }) {
 	const router = useRouter();
 	const [isAuthorized, setIsAuthorized] = useState(false);
 	const { getUserProfile } = useAuthStore();
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: re-runs only when the router query changes; store actions are stable
 	useEffect(() => {
 		// 1. Чекаємо, поки Next.js ініціалізує роутер і розпарсить query параметри
 		if (!router.isReady) return;
@@ -43,7 +44,6 @@ export function AuthGuard({ children }: { children: ReactNode }) {
 					},
 				};
 				void getUserProfile(config);
-
 			}
 		};
 

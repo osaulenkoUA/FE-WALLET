@@ -1,6 +1,7 @@
 export const IconConfirm = () => {
 	return (
 		<svg
+			aria-hidden="true"
 			enableBackground="new 0 0 59.577 58.667"
 			id="Layer_1"
 			fill={"#32CD32"}

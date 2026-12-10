@@ -1,12 +1,13 @@
 "use client";
 
 import date from "date-and-time";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFinancesStore } from "../../stores";
 import { IconCARD, IconGrivna } from "../assets/Icons/icon-add";
 import { IconEdit } from "../assets/Icons/icon-edit";
 import { IconMonth } from "../assets/Icons/icon-month";
 import { IconConfirm } from "../assets/Icons/icon-ok";
+import { clickable } from "../helpers/clickable";
 
 export interface IFinnanceItem {
 	_id: string;
@@ -39,7 +40,7 @@ export const AnalyzeNew = () => {
 
 	const getFinances = async (config: any) => {
 		try {
-			const month = `${currentMonth < 10 ? 0 : ""}` + currentMonth;
+			const month = `${currentMonth < 10 ? 0 : ""}${currentMonth}`;
 			const year = selectedYear.toString();
 			financesStore.getFinances({ month, year, config });
 		} catch (err) {
@@ -82,6 +83,7 @@ export const AnalyzeNew = () => {
 		const year = date.getFullYear();
 		return `${day}-${month}-${year}`;
 	};
+	// biome-ignore lint/correctness/useExhaustiveDependencies: refetch only when month/year change; helpers are recreated every render
 	useEffect(() => {
 		const config = {
 			headers: {
@@ -159,9 +161,7 @@ export const AnalyzeNew = () => {
 							<option value="" disabled>
 								Select a Month
 							</option>
-							<option value="1" selected>
-								January
-							</option>
+							<option value="1">January</option>
 							<option value="2">February</option>
 							<option value="3">March</option>
 							<option value="4">April</option>
@@ -194,10 +194,10 @@ export const AnalyzeNew = () => {
 					</div>
 					<div
 						className={"cursor-pointer w-[36px] h-[36px] justify-self-end"}
-						onClick={() => {
+						{...clickable(() => {
 							setCurrentMonth(+date.format(new Date(), "M"));
 							setSelectedYear(+date.format(new Date(), "YYYY"));
-						}}
+						})}
 					>
 						<IconMonth />
 					</div>
@@ -212,7 +212,7 @@ export const AnalyzeNew = () => {
 								}
 							>
 								<p
-									onClick={() => {
+									{...clickable(() => {
 										if (category === c.name) {
 											setCategory("");
 											return;
@@ -229,7 +229,7 @@ export const AnalyzeNew = () => {
 												500,
 											); // Remove after 0.5s
 										}
-									}}
+									})}
 									id={`category-${c.name}`}
 									className={
 										"text-gray-100 w-full p-3 text-[18px] font-bold hover:text-white transition-colors duration-300 cursor-pointer"
@@ -258,11 +258,11 @@ export const AnalyzeNew = () => {
 												<div className={"flex gap-[10px] items-center"}>
 													{isEdit !== el.id && (
 														<div
-															onClick={() => {
+															{...clickable(() => {
 																setAmount(el.amount);
 																setDescription(el.description);
 																setIsEdit(el.id);
-															}}
+															})}
 														>
 															<IconEdit />
 														</div>
@@ -271,9 +271,9 @@ export const AnalyzeNew = () => {
 													{isEdit === el.id && (
 														<div
 															className={"animate-bounce"}
-															onClick={() => {
+															{...clickable(() => {
 																updateFields(el);
-															}}
+															})}
 														>
 															<IconConfirm />
 														</div>

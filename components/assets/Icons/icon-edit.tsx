@@ -1,6 +1,7 @@
 export const IconEdit = () => {
 	return (
 		<svg
+			aria-hidden="true"
 			enableBackground="new 0 0 29 30"
 			height="30px"
 			id="Layer_1"

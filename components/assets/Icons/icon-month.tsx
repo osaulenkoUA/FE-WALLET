@@ -1,6 +1,7 @@
 export const IconMonth = () => {
 	return (
 		<svg
+			aria-hidden="true"
 			width="inherit"
 			height="inherit"
 			viewBox="0 0 91 91"

@@ -1,4 +1,4 @@
-import { PlusCircle, BarChart2, Settings, History } from "lucide-react";
+import { BarChart2, History, PlusCircle, Settings } from "lucide-react";
 
 interface HeaderProps {
 	setActiveTab: (val: string) => void;

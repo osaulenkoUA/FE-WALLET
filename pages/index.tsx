@@ -24,12 +24,13 @@ export default function Home() {
 	return (
 		<AuthGuard>
 			{<Header setActiveTab={setActiveTab} activeTab={activeTab} />}
-			{activeTab === "0"  && (
-				<AddFinance items={financesStore.category} />
-			)}
-			{activeTab === "1" && <AnalyzeNew />}
-			{activeTab === "7"  && <Analyze />}
-			{activeTab === "2" && <Settings />}
+			{/* pb-20: keep the last items clear of the fixed bottom navigation (h-16) */}
+			<div className="pb-20">
+				{activeTab === "0" && <AddFinance items={financesStore.category} />}
+				{activeTab === "1" && <AnalyzeNew />}
+				{activeTab === "7" && <Analyze />}
+				{activeTab === "2" && <Settings />}
+			</div>
 			{financesStore.loading && <Spinner />}
 			<ToastContainer />
 		</AuthGuard>

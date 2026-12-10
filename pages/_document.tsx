@@ -2,7 +2,7 @@ import { Head, Html, Main, NextScript } from "next/document";
 
 export default function Document() {
 	return (
-		<Html lang="en">
+		<Html lang="uk">
 			<Head>
 				<title>Wallet-Home</title>
 				<meta charSet="UTF-8" />
