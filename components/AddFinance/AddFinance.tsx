@@ -5,10 +5,14 @@ import { type ToastOptions, toast } from "react-toastify";
 import type { ICategory } from "../../pages";
 import { IconCARD, IconCash } from "../assets/Icons/icon-add";
 import { clickable } from "../helpers/clickable";
+import { AccordionHeader, AccordionPanel } from "../ui/Accordion";
 import { CategoryItem } from "./CategoryItem";
 import "react-toastify/dist/ReactToastify.css";
 import { useFinancesStore } from "../../stores";
 import type { paymentMethod } from "../../stores/finances.store";
+
+const inputClass =
+	"w-full rounded-xl border border-gray-200 bg-white px-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 
 export default function AddFinance({ items }: { items: ICategory[] }) {
 	const [chosenDescription, setChosenDescription] = useState("");
@@ -94,20 +98,17 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 			<div className={"grid grid-cols-1 lg:grid-cols-3"}>
 				{items.map((c) => (
 					<div className={"mb-2"} key={c.id}>
-						<p
-							{...clickable(() => handleClickCategory(c))}
-							className="w-full p-4 text-lg font-semibold rounded-2xl
-             flex items-center justify-between shadow-md cursor-pointer
-             transition-all duration-300
-             bg-gradient-to-r from-indigo-500 to-purple-500 text-white
-             hover:from-purple-500 hover:to-pink-500 hover:shadow-lg
-             active:scale-95"
-						>
-							{c?.name}
-							<span className="ml-2">▼</span>
-						</p>
+						<AccordionHeader
+							title={c?.name}
+							open={category?.id === c?.id}
+							onToggle={() =>
+								category?.id === c?.id
+									? setCategory(null)
+									: handleClickCategory(c)
+							}
+						/>
 						{category?.id === c?.id && (
-							<>
+							<AccordionPanel>
 								<CategoryItem
 									chosenDescription={chosenDescription}
 									setChosenDescription={setChosenDescription}
@@ -115,35 +116,35 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 								/>
 
 								<div
-									className={"relative flex gap-2 items-center mt-2 h-[30px]"}
+									className={"relative flex gap-2 items-center mt-3 h-[40px]"}
 								>
 									<label className={"flex flex-col text-sm w-full"}>
 										<input
 											onChange={onHandleChangeDescrip}
 											value={description}
-											className={"border-2"}
+											className={inputClass}
 										/>
 									</label>
-									<label className={"flex w-[50px] flex-col text-sm"}>
+									<label className={"flex w-[90px] flex-col text-sm"}>
 										<input
 											type={"number"}
 											ref={inputEl}
 											onChange={onHandleAddAmount}
 											value={amount}
-											className={"border-2"}
+											className={inputClass}
 										/>
 									</label>
 									{amount && (
 										<div
 											className={
-												"bg-white absolute top-[35px] left-0 w-full flex gap-2"
+												"bg-white absolute top-[48px] left-0 w-full flex gap-2"
 											}
 										>
 											<button
 												type="button"
 												onClick={() => onHandleSubmit("cash")}
 												className={
-													"font-bold border-2 border-amber-700 text-black z-50 flex gap-2 justify-center items-center  top-[35px] left-0 h-[64px]  w-1/2 bg-gray-White_dark rounded-3xl"
+													"z-50 flex h-[56px] w-1/2 items-center justify-center gap-2 rounded-2xl bg-amber-100 font-bold text-amber-900 shadow-sm transition active:scale-95"
 												}
 											>
 												<IconCash />
@@ -154,7 +155,7 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 												type="button"
 												onClick={() => onHandleSubmit("card")}
 												className={
-													"font-bold border-2 border-amber-700 text-black z-50 flex gap-2 justify-center items-center  top-[35px] left-[50%] h-[64px] w-1/2 bg-gray-White_dark rounded-3xl"
+													"z-50 flex h-[56px] w-1/2 items-center justify-center gap-2 rounded-2xl bg-indigo-100 font-bold text-indigo-900 shadow-sm transition active:scale-95"
 												}
 											>
 												<IconCARD />
@@ -163,7 +164,7 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 										</div>
 									)}
 								</div>
-							</>
+							</AccordionPanel>
 						)}
 					</div>
 				))}

@@ -13,13 +13,15 @@ export const CategoryItem = ({
 	chosenDescription,
 }: IProps) => {
 	return (
-		<div className={"flex gap-2 mt-2"}>
+		<div className={"flex flex-wrap gap-2"}>
 			{descriptions?.map((d) => (
 				<p
 					{...clickable(() => setChosenDescription(d))}
 					className={clsx(
-						"bg-amber-600 text-black pl-2 pr-2 rounded-2xl",
-						d === chosenDescription && "bg-gray-400",
+						"cursor-pointer select-none rounded-full border px-3 py-1 text-sm font-medium transition active:scale-95",
+						d === chosenDescription
+							? "border-indigo-600 bg-indigo-600 text-white"
+							: "border-gray-200 bg-gray-50 text-gray-700 hover:border-indigo-300",
 					)}
 					key={d}
 				>

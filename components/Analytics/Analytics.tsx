@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useFinancesStore } from "../../stores";
 import { getYearOptions } from "../helpers/years";
+import { selectClass } from "../ui/Accordion";
 import { BarChart } from "./BarChart";
 import { formatMoney, MONTHS_FULL } from "./chartUtils";
 
@@ -59,7 +60,7 @@ export const Analytics = () => {
 					aria-label="Категорія"
 					value={categoryId}
 					onChange={(e) => setCategoryId(e.target.value)}
-					className="col-span-2 block w-full pl-3 py-2 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+					className={`col-span-2 ${selectClass}`}
 				>
 					<option value={ALL}>Всі категорії</option>
 					{category.map((c) => (
@@ -72,7 +73,7 @@ export const Analytics = () => {
 					aria-label="Рік"
 					value={year}
 					onChange={(e) => setYear(+e.target.value)}
-					className="block w-full text-center py-2 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+					className={`${selectClass} text-center`}
 				>
 					{yearOptions.map((y) => (
 						<option key={y} value={y}>

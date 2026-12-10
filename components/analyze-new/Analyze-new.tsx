@@ -9,6 +9,7 @@ import { IconMonth } from "../assets/Icons/icon-month";
 import { IconConfirm } from "../assets/Icons/icon-ok";
 import { clickable } from "../helpers/clickable";
 import { getYearOptions } from "../helpers/years";
+import { AccordionHeader, AccordionPanel, selectClass } from "../ui/Accordion";
 
 export interface IFinnanceItem {
 	_id: string;
@@ -131,13 +132,13 @@ export const AnalyzeNew = () => {
 			}, 0);
 	};
 
-	const getColor = (el: any) => {
+	const hasToday = (el: { name: string }) => {
 		const listDates = items
 			.filter((f) => f.category.name === el.name)
 			.map((m) => m.create_date.split("T")[0]);
 		const currDate = new Date().toISOString().split("T")[0];
 		const color = listDates.includes(currDate.toString());
-		return color ? "text-red" : "text-white";
+		return color;
 	};
 
 	const handleChange = (e: { target: { value: string } }) => {
@@ -158,23 +159,23 @@ export const AnalyzeNew = () => {
 							name="months"
 							value={currentMonth}
 							onChange={handleChange}
-							className="mt-1 block w-full pl-3  py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+							className={selectClass}
 						>
 							<option value="" disabled>
-								Select a Month
+								Місяць
 							</option>
-							<option value="1">January</option>
-							<option value="2">February</option>
-							<option value="3">March</option>
-							<option value="4">April</option>
-							<option value="5">May</option>
-							<option value="6">June</option>
-							<option value="7">July</option>
-							<option value="8">August</option>
-							<option value="9">September</option>
-							<option value="10">October</option>
-							<option value="11">November</option>
-							<option value="12">December</option>
+							<option value="1">Січень</option>
+							<option value="2">Лютий</option>
+							<option value="3">Березень</option>
+							<option value="4">Квітень</option>
+							<option value="5">Травень</option>
+							<option value="6">Червень</option>
+							<option value="7">Липень</option>
+							<option value="8">Серпень</option>
+							<option value="9">Вересень</option>
+							<option value="10">Жовтень</option>
+							<option value="11">Листопад</option>
+							<option value="12">Грудень</option>
 						</select>
 					</div>
 					<div className="w-max">
@@ -183,10 +184,10 @@ export const AnalyzeNew = () => {
 							name="years"
 							value={selectedYear}
 							onChange={handleChangeYear}
-							className="text-center mt-1 block w-full pr-2 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+							className={`${selectClass} text-center`}
 						>
 							<option value="" disabled>
-								Select a Year
+								Рік
 							</option>
 							{yearOptions.map((y) => (
 								<option key={y} value={y}>
@@ -209,46 +210,21 @@ export const AnalyzeNew = () => {
 				<div className={"grid grid-cols-1 lg:grid-cols-3"}>
 					{categoryies.map((c) => (
 						<div className={"mb-2"} key={c.id}>
-							<div
-								className={
-									"flex bg-gradient-to-r from-blue-500 to-teal-500 rounded-2xl items-center shadow-lg hover:shadow-xl transition-shadow duration-300"
+							<AccordionHeader
+								id={`category-${c.name}`}
+								title={c?.name}
+								open={category === c.name}
+								right={getSummaryCategory(c.name)}
+								highlight={hasToday(c)}
+								onToggle={() =>
+									category === c.name
+										? setCategory("")
+										: handleClickCategory(c.name)
 								}
-							>
-								<p
-									{...clickable(() => {
-										if (category === c.name) {
-											setCategory("");
-											return;
-										}
-										handleClickCategory(c.name);
-										// Trigger animation
-										const element = document.getElementById(
-											`category-${c.name}`,
-										);
-										if (element) {
-											element.classList.add("animate-bounce");
-											setTimeout(
-												() => element.classList.remove("animate-bounce"),
-												500,
-											); // Remove after 0.5s
-										}
-									})}
-									id={`category-${c.name}`}
-									className={
-										"text-gray-100 w-full p-3 text-[18px] font-bold hover:text-white transition-colors duration-300 cursor-pointer"
-									}
-								>
-									{c?.name}
-								</p>
-								<p
-									className={`p-3 text-[18px] font-bold bg-opacity-20 rounded-lg ${getColor(c)}`}
-								>
-									{getSummaryCategory(c.name)}
-								</p>
-							</div>
+							/>
 
 							{category === c.name && (
-								<div>
+								<AccordionPanel>
 									{getItemsByCategory(c.name)
 										.reverse()
 										.map((el) => (
@@ -323,7 +299,7 @@ export const AnalyzeNew = () => {
 										<p>Сума:</p>
 										<p>{getSummaryCategory(c.name)}</p>
 									</div>
-								</div>
+								</AccordionPanel>
 							)}
 						</div>
 					))}
