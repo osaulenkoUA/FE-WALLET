@@ -1,8 +1,21 @@
 import axios from "axios";
+import { toast } from "react-toastify";
 import { create } from "zustand";
 import { devtools, subscribeWithSelector } from "zustand/middleware";
 import { urlSupabaseFinances } from "../components/helpers/endpoints";
 import type { ICategory } from "../pages";
+
+// Shows the failure to the user. An expired/invalid token (401/403) sends them back to login.
+export const reportError = (err: unknown, message: string) => {
+	console.error(err);
+	const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+	if (status === 401 || status === 403) {
+		localStorage.removeItem("token");
+		window.location.assign("/login");
+		return;
+	}
+	toast.error(message, { position: "top-center", autoClose: 3000 });
+};
 
 export type paymentMethod = "cash" | "card";
 
@@ -79,7 +92,7 @@ const useFinancesStore = create(
 					);
 					set({ category: categoriesS });
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося завантажити категорії");
 				} finally {
 					set({ loading: false });
 				}
@@ -99,7 +112,7 @@ const useFinancesStore = create(
 						set({ category: newCategories });
 					}
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося додати категорію");
 				} finally {
 					set({ loading: false });
 				}
@@ -114,7 +127,7 @@ const useFinancesStore = create(
 					);
 					return data.status;
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося додати запис");
 				} finally {
 					set({ loading: false });
 				}
@@ -143,7 +156,7 @@ const useFinancesStore = create(
 					}
 					return data.status;
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося оновити запис");
 				} finally {
 					set({ loading: false });
 				}
@@ -161,7 +174,7 @@ const useFinancesStore = create(
 					);
 					set({ finances: data });
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося завантажити записи");
 				} finally {
 					set({ loading: false });
 				}
@@ -176,7 +189,7 @@ const useFinancesStore = create(
 					);
 					get().getFinanceGroups(config);
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося створити групу");
 				} finally {
 					set({ loading: false });
 				}
@@ -191,7 +204,7 @@ const useFinancesStore = create(
 					);
 					get().getFinanceGroups(config);
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося приєднатися до групи");
 				} finally {
 					set({ loading: false });
 				}
@@ -205,7 +218,7 @@ const useFinancesStore = create(
 						config,
 					);
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося активувати групу");
 				} finally {
 					set({ loading: false });
 				}
@@ -219,7 +232,7 @@ const useFinancesStore = create(
 					);
 					set({ financeGroups: data.groups });
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося завантажити групи");
 				} finally {
 					set({ loading: false });
 				}

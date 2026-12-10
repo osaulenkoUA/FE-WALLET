@@ -2,6 +2,7 @@ import axios from "axios";
 import { create } from "zustand";
 import { devtools, subscribeWithSelector } from "zustand/middleware";
 import { urlSupabase } from "../components/helpers/endpoints";
+import { reportError } from "./finances.store";
 
 export interface IUser {
 	id: string;
@@ -32,10 +33,9 @@ const useAuthStore = create(
 			getUserProfile: async (config) => {
 				try {
 					const { data } = await axios.get(urlSupabase.userProfile, config);
-					console.log(data);
 					set({ user: data.user });
 				} catch (err) {
-					console.log(err);
+					reportError(err, "Не вдалося завантажити профіль");
 				}
 			},
 		})),

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import AddFinance from "../components/AddFinance/AddFinance";
 import { AuthGuard } from "../components/AuthGuard/authGuard";
 import { Analyze } from "../components/analyze/Analyze";
@@ -29,6 +31,7 @@ export default function Home() {
 			{activeTab === "7"  && <Analyze />}
 			{activeTab === "2" && <Settings />}
 			{financesStore.loading && <Spinner />}
+			<ToastContainer />
 		</AuthGuard>
 	);
 }

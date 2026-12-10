@@ -1,7 +1,7 @@
 'use client'
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { toast, ToastContainer, type ToastOptions } from "react-toastify";
+import { toast, type ToastOptions } from "react-toastify";
 import type { ICategory } from "../../pages";
 import { IconCARD, IconCash } from "../assets/Icons/icon-add";
 import { CategoryItem } from "./CategoryItem";
@@ -161,7 +161,6 @@ export default function AddFinance({ items }: { items: ICategory[] }) {
 					</div>
 				))}
 			</div>
-			<ToastContainer />
 		</div>
 	);
 }
