@@ -36,6 +36,13 @@ export interface IFinance {
 	};
 }
 
+export interface IYearStats {
+	year: number;
+	categoryId: string | null;
+	total: number;
+	months: { month: number; total: number; cash: number; card: number }[];
+}
+
 export interface IPayloadFinance {
 	categoryId: string;
 	description?: string;
@@ -48,6 +55,13 @@ export type SessionState = {
 	category: ICategory[];
 	finances: IFinance[];
 	financeGroups: { id: string; name: string }[];
+	yearStats: IYearStats | null;
+	yearStatsLoading: boolean;
+	getYearStats: (params: {
+		year: number;
+		categoryId?: string;
+		config: any;
+	}) => Promise<void>;
 	setCategories: (t: any) => void;
 	addCategory: (name: string, config: any) => void;
 	addFinance: (
@@ -65,6 +79,8 @@ export type SessionState = {
 	activateFinanceGroup: (id: string, config: any) => void;
 };
 
+let latestStatsRequest = 0;
+
 const useFinancesStore = create(
 	devtools(
 		subscribeWithSelector<SessionState>((set, get) => ({
@@ -72,6 +88,27 @@ const useFinancesStore = create(
 			category: [] as ICategory[],
 			financeGroups: [],
 			finances: [] as IFinance[],
+			yearStats: null,
+			yearStatsLoading: false,
+			getYearStats: async ({ year, categoryId, config }) => {
+				// Only the latest request may update the state (fast filter changes).
+				const requestId = ++latestStatsRequest;
+				set({ yearStatsLoading: true });
+				try {
+					const { data } = await axios.get<IYearStats>(
+						urlSupabaseFinances.yearStats,
+						{ ...config, params: { year, ...(categoryId && { categoryId }) } },
+					);
+					if (requestId === latestStatsRequest) set({ yearStats: data });
+				} catch (err) {
+					if (requestId === latestStatsRequest) {
+						reportError(err, "Не вдалося завантажити аналітику");
+					}
+				} finally {
+					if (requestId === latestStatsRequest)
+						set({ yearStatsLoading: false });
+				}
+			},
 			setCategories: async (config) => {
 				try {
 					set({ loading: true });

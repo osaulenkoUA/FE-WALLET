@@ -21,6 +21,7 @@ export const urlSupabaseFinances = {
 	addCategories: `${API_URL}/categories`,
 	getCategories: `${API_URL}/categories`,
 	getFinances: `${API_URL}/get-finances`,
+	yearStats: `${API_URL}/finances/year-stats`,
 	getFinanceGroup: `${API_URL}/finances/groups`,
 	addFinanceGroup: `${API_URL}/finances/group-add`,
 	joinFinanceGroup: `${API_URL}/finances/group-join`,
