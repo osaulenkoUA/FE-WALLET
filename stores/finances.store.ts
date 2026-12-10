@@ -5,15 +5,14 @@ import { devtools, subscribeWithSelector } from "zustand/middleware";
 import { urlSupabaseFinances } from "../components/helpers/endpoints";
 import type { ICategory } from "../pages";
 
-// Shows the failure to the user. An expired/invalid token (401/403) sends them back to login.
+// Shows the failure to the user (auth failures are handled by the axios interceptor).
 export const reportError = (err: unknown, message: string) => {
 	console.error(err);
 	const status = axios.isAxiosError(err) ? err.response?.status : undefined;
-	if (status === 401 || status === 403) {
-		localStorage.removeItem("token");
-		window.location.assign("/login");
-		return;
-	}
+	// 401: the axios interceptor (helpers/session.ts) already tried to refresh the
+	// token and redirects to /login if the session is really over. 403 is a plain
+	// permission error, not a logout.
+	if (status === 401) return;
 	toast.error(message, { position: "top-center", autoClose: 3000 });
 };
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Addcategory from "../AddCategory/addcategory";
 import FinanceGroups from "../FinanceGroups/financeGroups";
+import { logout } from "../helpers/session";
 import UpdateCategory from "../UpdateCategory/updateCategory";
 
 export const Settings = () => {
@@ -17,6 +18,9 @@ export const Settings = () => {
 				</button>
 				<button type="button" onClick={() => setActiveTab("2")}>
 					Фінансові групи
+				</button>
+				<button type="button" className="ml-auto" onClick={() => void logout()}>
+					Вийти
 				</button>
 			</div>
 			{activeTab === "0" && <Addcategory />}

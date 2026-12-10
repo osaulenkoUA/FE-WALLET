@@ -1,26 +1,28 @@
 const BASE_URL = "https://homewallet.vercel.app";
 
 // Single backend: nest_auth_home_wallet (auth + finances). Base URL includes the /api prefix.
-const BASE_URL_API = "https://nest-auth-six.vercel.app/api";
-// const BASE_URL_API = "http://localhost:3005/api";
+export const API_URL = "https://nest-auth-six.vercel.app/api";
+// export const API_URL = "http://localhost:3005/api";
 
 // Legacy Mongo-era backend, used only by the "Архів" tab (components/analyze/Analyze.tsx).
 export const getOperationdByMonth = `${BASE_URL}/finances/getOperationdByMonth`;
 export const updateItem = `${BASE_URL}/finances/updateFields`;
 
 export const urlSupabase = {
-	OAuthGoogle: `${BASE_URL_API}/auth/google`,
-	checkAuth: `${BASE_URL_API}/auth/check`,
-	userProfile: `${BASE_URL_API}/auth/user-profile`,
+	OAuthGoogle: `${API_URL}/auth/google`,
+	checkAuth: `${API_URL}/auth/check`,
+	refresh: `${API_URL}/auth/refresh`,
+	logout: `${API_URL}/auth/logout`,
+	userProfile: `${API_URL}/auth/user-profile`,
 };
 export const urlSupabaseFinances = {
-	addTransaction: `${BASE_URL_API}/finances`,
-	updateTransaction: `${BASE_URL_API}/finances-update`,
-	addCategories: `${BASE_URL_API}/categories`,
-	getCategories: `${BASE_URL_API}/categories`,
-	getFinances: `${BASE_URL_API}/get-finances`,
-	getFinanceGroup: `${BASE_URL_API}/finances/groups`,
-	addFinanceGroup: `${BASE_URL_API}/finances/group-add`,
-	joinFinanceGroup: `${BASE_URL_API}/finances/group-join`,
-	activateFinanceGroup: `${BASE_URL_API}/finances/activate-group`,
+	addTransaction: `${API_URL}/finances`,
+	updateTransaction: `${API_URL}/finances-update`,
+	addCategories: `${API_URL}/categories`,
+	getCategories: `${API_URL}/categories`,
+	getFinances: `${API_URL}/get-finances`,
+	getFinanceGroup: `${API_URL}/finances/groups`,
+	addFinanceGroup: `${API_URL}/finances/group-add`,
+	joinFinanceGroup: `${API_URL}/finances/group-join`,
+	activateFinanceGroup: `${API_URL}/finances/activate-group`,
 };
