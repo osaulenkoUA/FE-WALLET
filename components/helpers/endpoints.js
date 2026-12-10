@@ -1,27 +1,26 @@
 const BASE_URL = "https://homewallet.vercel.app";
 
-// const BASE_URL_SUPABASE = process.env.NEXT_PUBLIC_BE_URL;
-const BASE_URL_SUPABASE = "https://supabase-wallet.vercel.app";
-// const BASE_URL_SUPABASE = "http://localhost:3005";
-// const BASE_URL_LOCAL = "http://localhost:3005/api";
-const BASE_URL_VERCEL_AUTH = "https://nest-auth-six.vercel.app/api";
+// Single backend: nest_auth_home_wallet (auth + finances). Base URL includes the /api prefix.
+const BASE_URL_API = "https://nest-auth-six.vercel.app/api";
+// const BASE_URL_API = "http://localhost:3005/api";
 
+// Legacy Mongo-era backend, used only by the "Архів" tab (components/analyze/Analyze.tsx).
 export const getOperationdByMonth = `${BASE_URL}/finances/getOperationdByMonth`;
 export const updateItem = `${BASE_URL}/finances/updateFields`;
 
 export const urlSupabase = {
-	OAuthGoogle: `${BASE_URL_VERCEL_AUTH}/auth/google`,
-	checkAuth: `${BASE_URL_SUPABASE}/api/auth/check`,
-	userProfile: `${BASE_URL_SUPABASE}/user-profile`,
+	OAuthGoogle: `${BASE_URL_API}/auth/google`,
+	checkAuth: `${BASE_URL_API}/auth/check`,
+	userProfile: `${BASE_URL_API}/auth/user-profile`,
 };
 export const urlSupabaseFinances = {
-	addTransaction: `${BASE_URL_SUPABASE}/finances`,
-	updateTransaction: `${BASE_URL_SUPABASE}/finances-update`,
-	addCategories: `${BASE_URL_SUPABASE}/categories`,
-	getCategories: `${BASE_URL_SUPABASE}/categories`,
-	getFinances: `${BASE_URL_SUPABASE}/get-finances`,
-	getFinanceGroup: `${BASE_URL_SUPABASE}/finances/groups`,
-	addFinanceGroup: `${BASE_URL_SUPABASE}/finances/group-add`,
-	joinFinanceGroup: `${BASE_URL_SUPABASE}/finances/group-join`,
-	activateFinanceGroup: `${BASE_URL_SUPABASE}/finances/activate-group`,
+	addTransaction: `${BASE_URL_API}/finances`,
+	updateTransaction: `${BASE_URL_API}/finances-update`,
+	addCategories: `${BASE_URL_API}/categories`,
+	getCategories: `${BASE_URL_API}/categories`,
+	getFinances: `${BASE_URL_API}/get-finances`,
+	getFinanceGroup: `${BASE_URL_API}/finances/groups`,
+	addFinanceGroup: `${BASE_URL_API}/finances/group-add`,
+	joinFinanceGroup: `${BASE_URL_API}/finances/group-join`,
+	activateFinanceGroup: `${BASE_URL_API}/finances/activate-group`,
 };
