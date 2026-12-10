@@ -16,7 +16,7 @@ export function Header({ setActiveTab, activeTab }: HeaderProps) {
 		{ id: "0", label: "Додати", icon: PlusCircle },
 		{ id: "1", label: "Аналіз", icon: BarChart2 },
 		{ id: "3", label: "Аналітика", icon: ChartColumn },
-		{ id: "2", label: "Налаштування", icon: Settings },
+		{ id: "2", label: "Налашт.", icon: Settings },
 		{ id: "7", label: "Архів", icon: History },
 	];
 
