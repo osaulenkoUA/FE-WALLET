@@ -8,6 +8,7 @@ import { IconEdit } from "../assets/Icons/icon-edit";
 import { IconMonth } from "../assets/Icons/icon-month";
 import { IconConfirm } from "../assets/Icons/icon-ok";
 import { clickable } from "../helpers/clickable";
+import { getYearOptions } from "../helpers/years";
 
 export interface IFinnanceItem {
 	_id: string;
@@ -31,7 +32,8 @@ export const AnalyzeNew = () => {
 	const [currentMonth, setCurrentMonth] = useState(
 		+date.format(new Date(), "M"),
 	);
-	const [selectedYear, setSelectedYear] = useState(2026); // Default to 2023
+	const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+	const yearOptions = getYearOptions();
 
 	const [isEdit, setIsEdit] = useState("");
 
@@ -186,10 +188,11 @@ export const AnalyzeNew = () => {
 							<option value="" disabled>
 								Select a Year
 							</option>
-							<option value="2024">2024</option>
-							<option value="2025">2025</option>
-							<option value="2026">2026</option>
-							<option value="2027">2027</option>
+							{yearOptions.map((y) => (
+								<option key={y} value={y}>
+									{y}
+								</option>
+							))}
 						</select>
 					</div>
 					<div
