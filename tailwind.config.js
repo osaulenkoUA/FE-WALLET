@@ -42,7 +42,7 @@ module.exports = {
 				auto: "0 auto",
 			},
 			gridTemplateColumns: {
-				col3: "1fr max-content 40px",
+				col3: "minmax(0,1fr) max-content max-content",
 				col2: "1fr 40px",
 			},
 			screens: {

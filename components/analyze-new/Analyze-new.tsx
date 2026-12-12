@@ -230,13 +230,14 @@ export const AnalyzeNew = () => {
 										.map((el) => (
 											<div
 												className={
-													"grid-cols-col3 grid items-center gap-4 mb-1"
+													"grid-cols-col3 grid items-center gap-3 py-1.5 border-b border-gray-100 last:border-0"
 												}
 												key={el.id}
 											>
-												<div className={"flex gap-[10px] items-center"}>
+												<div className={"flex min-w-0 gap-[10px] items-center"}>
 													{isEdit !== el.id && (
 														<div
+															className={"shrink-0"}
 															{...clickable(() => {
 																setAmount(el.amount);
 																setDescription(el.description);
@@ -259,10 +260,14 @@ export const AnalyzeNew = () => {
 													)}
 
 													{isEdit !== el.id ? (
-														<p>{el.description}</p>
+														<p className={"min-w-0 break-words"}>
+															{el.description}
+														</p>
 													) : (
 														<input
-															className={" border pl-2 border-blue-600"}
+															className={
+																"min-w-0 flex-1 border pl-2 border-blue-600"
+															}
 															ref={descriptionRef}
 															onChange={(e) => setDescription(e.target.value)}
 															value={description}
@@ -271,7 +276,7 @@ export const AnalyzeNew = () => {
 													)}
 												</div>
 
-												<div className={"flex gap-3"}>
+												<div className={"flex gap-3 shrink-0"}>
 													<p>{formatDate(el.create_date)}</p>
 													{el.paymentMethod === "card" ? (
 														<IconCARD />
@@ -280,7 +285,13 @@ export const AnalyzeNew = () => {
 													)}
 												</div>
 												{isEdit !== el.id ? (
-													<p className={"justify-self-end"}>{el.amount}</p>
+													<p
+														className={
+															"min-w-[3.5rem] text-right font-semibold tabular-nums"
+														}
+													>
+														{el.amount}
+													</p>
 												) : (
 													<input
 														onChange={(e) => {
